@@ -9,12 +9,11 @@ import 'services/supabase/supabase_service.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // 1. Load environment variables
+  // 1. Load environment variables with safety for Web/missing assets
   try {
-    await dotenv.load(fileName: ".env");
-  } catch (e) {
-    debugPrint("CRITICAL: Could not load .env file: $e");
-    // Usitupe error hapa ili kuruhusu App kuanza hata kama config haijakaa sawa
+    await dotenv.load(fileName: "env");
+  } catch (_) {
+    // Hatupigi kelele hapa kwa sababu tunaweza kuwa tunatumia --dart-define
   }
 
   // 2. Initialize Supabase with error handling

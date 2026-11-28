@@ -21,9 +21,13 @@ abstract final class AppConfig {
       supabaseUrl.isNotEmpty &&
       supabaseAnonKey.isNotEmpty;
 
-  // Helper to read from .env
+  // Helper to read from .env with fallback to --dart-define
   static String _get(String key, {String defaultValue = ''}) {
-    return dotenv.env[key] ?? defaultValue;
+    final fromDotEnv = dotenv.env[key];
+    if (fromDotEnv != null && fromDotEnv.isNotEmpty) {
+      return fromDotEnv;
+    }
+    return String.fromEnvironment(key, defaultValue: defaultValue);
   }
 
   static bool _getBool(String key, {bool defaultValue = false}) {
