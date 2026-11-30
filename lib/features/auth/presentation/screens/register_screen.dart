@@ -1,3 +1,4 @@
+import '../../../../features/business/presentation/providers/business_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
@@ -38,14 +39,25 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     final password = _passwordController.text.trim();
 
     try {
-      await ref.read(authControllerProvider.notifier).createBusiness(
-            name: name,
-            email: email,
-            password: password,
-          );
+      final businessCreated =
+      await ref.read(authControllerProvider.notifier).register(
+        name: name,
+        email: email,
+        password: password,
+      );
 
       if (!mounted) return;
-      _showMessage('Akaunti imetengenezwa! Karibu FalconBusiness.', isError: false);
+
+      if (businessCreated) {
+        ref.invalidate(userBusinessesMembershipProvider);
+        ref.invalidate(selectedBusinessIdProvider);
+        _showMessage('Akaunti imetengenezwa! Karibu FalconBusiness.', isError: false);
+      } else {
+        _showMessage(
+          'Tumekutumia barua pepe. Ithibitishe, kisha uingie ili kukamilisha kusanidi biashara yako.',
+          isError: false,
+        );
+      }
       Navigator.of(context).pop();
     } catch (error) {
       if (!mounted) return;

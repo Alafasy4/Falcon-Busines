@@ -10,10 +10,12 @@ abstract final class AuthService {
   static Future<AuthResponse> signUp({
     required String email,
     required String password,
+    Map<String, dynamic>? data,
   }) async {
     return await _client.auth.signUp(
       email: email,
       password: password,
+      data: data,
     );
   }
 

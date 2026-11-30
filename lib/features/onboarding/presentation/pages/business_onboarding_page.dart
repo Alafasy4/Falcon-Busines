@@ -7,6 +7,7 @@ import '../../../../core/widgets/app_buttons.dart';
 import '../../../../providers/auth/auth_controller.dart';
 import '../../../../features/business/presentation/providers/business_provider.dart';
 import '../../../../core/widgets/app_text_field.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class BusinessOnboardingPage extends ConsumerStatefulWidget {
   const BusinessOnboardingPage({super.key});
@@ -23,6 +24,14 @@ class _BusinessOnboardingPageState extends ConsumerState<BusinessOnboardingPage>
   final _addressController = TextEditingController();
   String _salesChannel = 'offline';
   String _currency = 'TZS';
+
+  @override
+  void initState() {
+    super.initState();
+    final saved = Supabase.instance.client.auth.currentUser
+        ?.userMetadata?['business_name'];
+    if (saved is String) _nameController.text = saved;
+  }
 
   @override
   void dispose() {
