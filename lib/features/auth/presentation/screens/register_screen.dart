@@ -35,11 +35,13 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
     final name = _nameController.text.trim();
     final email = _emailController.text.trim();
+    final password = _passwordController.text.trim();
 
     try {
       await ref.read(authControllerProvider.notifier).createBusiness(
             name: name,
             email: email,
+            password: password,
           );
 
       if (!mounted) return;

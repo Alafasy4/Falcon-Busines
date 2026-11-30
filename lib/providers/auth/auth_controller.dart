@@ -35,9 +35,10 @@ class AuthController extends AsyncNotifier<void> {
 
   Future<String> createBusiness({
     required String name,
+    required String email,
+    required String password,
     String businessType = 'general_shop',
     String? phone,
-    String? email,
     String? address,
     String currency = 'TZS',
     String salesChannel = 'offline',
@@ -45,8 +46,14 @@ class AuthController extends AsyncNotifier<void> {
     state = const AsyncLoading();
 
     try {
-      final businessId =
-          await OnboardingService.createBusiness(
+      // 1. Msajili mtumiaji kwanza kwenye Supabase Auth
+      await AuthService.signUp(
+        email: email,
+        password: password,
+      );
+
+      // 2. Baada ya login kufanikiwa, tengeneza biashara kupitia RPC
+      final businessId = await OnboardingService.createBusiness(
         name: name,
         businessType: businessType,
         phone: phone,
@@ -57,7 +64,6 @@ class AuthController extends AsyncNotifier<void> {
       );
 
       state = const AsyncData(null);
-
       return businessId;
     } catch (error, stackTrace) {
       state = AsyncError(error, stackTrace);
