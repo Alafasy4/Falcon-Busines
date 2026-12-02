@@ -16,6 +16,7 @@ abstract final class AuthService {
       email: email,
       password: password,
       data: data,
+      emailRedirectTo: 'https://alafasy4.github.io/Falcon_Business_Web/',
     );
   }
 
